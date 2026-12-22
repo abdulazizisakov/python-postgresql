@@ -24,7 +24,7 @@ def get_users(connection: PgConnection) -> list[dict]:
         return cursor.fetchall()
 
 
-def add_user(
+def create_user(
     connection: PgConnection, username: str, hashed_password: str
 ) -> Optional[dict]:
     with connection.cursor(cursor_factory=RealDictCursor) as cursor:
