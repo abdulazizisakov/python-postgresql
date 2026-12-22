@@ -11,8 +11,13 @@ def main():
         password=settings.db_pass,
         dbname=settings.db_name,
     )
-    print("PostgreSQL connected!")
 
+    cursor = connection.cursor()
+    cursor.execute("CREATE TABLE IF NOT EXISTS users (id INT, name TEXT);")
+
+    connection.commit()
+
+    cursor.close()
     connection.close()
 
 
