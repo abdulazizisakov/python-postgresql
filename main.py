@@ -12,7 +12,7 @@ from database import (
 )
 
 
-def register(conntection):
+def register(connection):
     username = input("username: ")
     password = input("password: ")
 
