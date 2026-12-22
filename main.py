@@ -1,6 +1,7 @@
 import psycopg2
 
 from config import settings
+from tables import create_tables
 
 
 def main():
@@ -12,12 +13,8 @@ def main():
         dbname=settings.db_name,
     )
 
-    cursor = connection.cursor()
-    cursor.execute("CREATE TABLE IF NOT EXISTS users (id INT, name TEXT);")
+    create_tables(connection)
 
-    connection.commit()
-
-    cursor.close()
     connection.close()
 
 
